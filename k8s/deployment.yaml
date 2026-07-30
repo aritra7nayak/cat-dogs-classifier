@@ -1,0 +1,48 @@
+# M4 deployment target (option: local Kubernetes — kind/minikube/microk8s).
+# Update `image:` to your registry path, e.g. ghcr.io/<user>/cats-dogs:latest
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cats-dogs
+  labels:
+    app: cats-dogs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cats-dogs
+  template:
+    metadata:
+      labels:
+        app: cats-dogs
+    spec:
+      containers:
+        - name: inference
+          image: cats-dogs:latest        # <-- set to your registry image for real CD
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MODEL_PATH
+              value: models/model.pt
+            - name: METADATA_PATH
+              value: models/metadata.json
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"

@@ -1,0 +1,21 @@
+# M4 deployment target (option: Docker Compose).
+#   docker compose up --build
+services:
+  inference:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: cats-dogs:latest
+    container_name: cats-dogs-inference
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=models/model.pt
+      - METADATA_PATH=models/metadata.json
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+{
+  "class_names": [
+    "cat",
+    "dog"
+  ],
+  "image_size": 224,
+  "model_type": "SimpleCNN",
+  "test_accuracy": 0.95,
+  "mlflow_run_id": "ffbc9e3befa1449781a52b2c9203404a"
+}

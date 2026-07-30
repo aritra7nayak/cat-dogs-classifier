@@ -1,0 +1,15 @@
+.git
+.github
+mlruns
+data
+notebooks
+tests
+scripts
+*.md
+__pycache__
+*.pyc
+.venv
+venv
+.dvc/cache
+requirements-dev.txt
+k8s

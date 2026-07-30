@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# MLflow local store
+mlruns/
+
+# DVC-tracked data (the actual image files live in DVC, not Git)
+/data/raw/
+*.dvc.tmp
+
+# Raw Kaggle download (unpacked into data/raw by the prepare script)
+/kaggle_download/
+*.zip
+
+# Model artifacts are versioned via DVC/Git-LFS, but keep metadata in Git.
+# (Comment the next line out if you prefer to commit the small demo model.)
+# models/model.pt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Test / build
+.pytest_cache/
+*.log
+/tmp/
+live_performance.json

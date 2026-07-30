@@ -1,0 +1,8 @@
+# Development / training / testing dependencies (not needed inside the serving image).
+-r requirements.txt
+
+mlflow==3.14.0
+matplotlib==3.10.8
+pytest==9.1.1
+httpx==0.28.1
+dvc>=3.60,<4         # dataset versioning (M1)

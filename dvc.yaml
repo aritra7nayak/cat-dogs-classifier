@@ -1,0 +1,22 @@
+# DVC pipeline (M1) — reproducible training tied to params.yaml and the dataset.
+# Run with:  dvc repro
+stages:
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/train.py
+      - src/model.py
+      - src/dataset.py
+      - src/data_preprocessing.py
+      - data/raw
+    params:
+      - train.epochs
+      - train.batch_size
+      - train.learning_rate
+      - data.val_split
+      - data.test_split
+    outs:
+      - models/model.pt
+    metrics:
+      - models/metadata.json:
+          cache: false

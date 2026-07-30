@@ -1,0 +1,26 @@
+# Central configuration for the Cats-vs-Dogs MLOps pipeline.
+# Every script reads from this file so runs are reproducible.
+
+data:
+  raw_dir: data/raw          # expects data/raw/<class_name>/*.jpg
+  class_names: ["cat", "dog"]
+  image_size: 224            # images resized to 224x224 RGB (standard CNN input)
+  val_split: 0.10            # 10% validation
+  test_split: 0.10           # 10% test  -> 80% train
+  seed: 42
+
+train:
+  model: cnn                 # "cnn" (PyTorch) is the verified baseline
+  epochs: 5
+  batch_size: 32
+  learning_rate: 0.001
+  num_workers: 2
+  augment: true              # random flips / rotations / color jitter on train set
+
+mlflow:
+  experiment_name: cats-vs-dogs
+  tracking_uri: file:./mlruns   # local file-based tracking store
+
+output:
+  model_path: models/model.pt
+  metadata_path: models/metadata.json
