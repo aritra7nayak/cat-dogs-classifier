@@ -110,7 +110,7 @@ async def predict(file: UploadFile = File(...)):
             file.filename, result["label"], result["confidence"], latency * 1000,
         )
         result["latency_ms"] = round(latency * 1000, 2)
-        result["model_version"] = "1.1.0"
+        result["model_version"] = "1.1.1"
         return JSONResponse(result)
     except HTTPException:
         raise
